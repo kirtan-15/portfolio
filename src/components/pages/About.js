@@ -51,7 +51,7 @@ const About = () => {
   ];
 
   const skills = {
-    ai: ['Python', 'RAG', 'Gemini API', 'Groq API', 'Prompt design', 'Structured output parsing', 'BM25 search', 'TF-IDF', 'scikit-learn'],
+    ai: ['Python', 'Gemini API', 'Prompt design', 'Structured output parsing', 'scikit-learn'],
     frontend: ['React', 'Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Responsive design'],
     backend: ['Node.js', 'Express', 'REST API', 'Authentication systems', 'API Integration'],
     mobile: ['Android Development', 'Kotlin', 'React Native', 'Android Studio', 'Mobile UI/UX', 'Firebase Integration'],
