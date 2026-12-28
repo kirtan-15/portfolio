@@ -98,7 +98,7 @@ export const projects = [
     role: 'AI chat and mobile app developer (team project)',
     myPart: 'I built the "Ask AI" chat: picking the clauses, writing the prompt, calling Gemini or Groq, checking the model\'s output, and the tests for it. I also built most of the mobile app\'s screens. Teammates built the document reading and trained the models.',
     projectType: 'AI Mobile App with Python Backend',
-    status: 'In progress',
+    status: 'Completed',
     description: 'NyayaSimplify is a mobile app for tenants in India. A user uploads a rental agreement, and the app splits it into clauses, labels each one, flags possible risks and rewrites the text in simpler language. In the Ask AI chat, users ask questions about their own agreement and get answers that point to the clauses used.',
     achievements: [
       {
@@ -119,7 +119,7 @@ export const projects = [
       }
     ],
     category: 'AI',
-    tech: ['Python', 'RAG', 'Gemini API', 'Groq API', 'BM25', 'FastAPI', 'DistilBERT', 'Flan-T5 + LoRA', 'React Native', 'TypeScript'],
+    tech: ['Python', 'Gemini API', 'Groq API', 'BM25', 'FastAPI', 'DistilBERT', 'Flan-T5 + LoRA', 'React Native', 'TypeScript'],
     image: 'LEGAL',
     github: 'https://github.com/Aayush14Shah/NyayaSimplify/tree/Kirtan',
     live: null
