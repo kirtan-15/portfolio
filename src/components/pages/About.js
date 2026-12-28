@@ -51,10 +51,10 @@ const About = () => {
   ];
 
   const skills = {
-    ai: ['Gemini API', 'Prompt design', 'Structured output parsing'],
+    ai: ['Python', 'RAG', 'Gemini API', 'Groq API', 'Prompt design', 'Structured output parsing', 'BM25 search', 'TF-IDF', 'scikit-learn'],
     frontend: ['React', 'Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Responsive design'],
     backend: ['Node.js', 'Express', 'REST API', 'Authentication systems', 'API Integration'],
-    mobile: ['Android Development', 'Kotlin', 'Android Studio', 'Mobile UI/UX', 'Firebase Integration'],
+    mobile: ['Android Development', 'Kotlin', 'React Native', 'Android Studio', 'Mobile UI/UX', 'Firebase Integration'],
     database: ['MongoDB', 'Firebase', 'Cloud Firestore', 'Real-time Database', 'Database Design']
   };
 
@@ -77,8 +77,9 @@ const About = () => {
               so the AI never decides whether a change is valid.
             </p>
             <p className="intro-paragraph-centered stagger-item">
-              I've also built an offline-first health records app, and worked in teams of three on a company
-              management system and a music streaming app.
+              In a team project called NyayaSimplify, I built an AI chat that answers questions about a rental
+              agreement and shows which clauses it used. I've also worked in teams on a scam message detector,
+              a health records app, a company management system and a music streaming app.
             </p>
           </div>
         </section>

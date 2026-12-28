@@ -1,70 +1,40 @@
-# Getting Started with Create React App
+# Kirtan Soni | Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+I'm an MSc IT student at LJ University. I build Android, web and AI apps, and I'm looking for software roles, with a preference for AI engineering.
 
-## Available Scripts
+This is the code for my portfolio site.
 
-In the project directory, you can run:
+## Projects on the site
 
-### `npm start`
+| Project | What it does |
+|---|---|
+| **Schedulix AI** | Android app that builds college timetables with no gaps in a student's day. |
+| **NyayaSimplify** | Explains rental agreements. I built its AI chat, which cites the clauses it used. |
+| **Amazon Review Analysis** | Compares three sentiment models and recommends similar foods. I built most of the recommender. |
+| **DigiRakshak** | Checks suspicious messages for scams using Gemini. |
+| **HealthSetu** | Android health records app that works offline. |
+| **SCMS** | Attendance, leave, payroll and projects for small companies. |
+| **Museek** | Plays music from several sources in one player. |
+| **BLTS** | Tracks student backlogs from university result files. |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+NyayaSimplify, Amazon Review Analysis, DigiRakshak, HealthSetu, SCMS, Museek and BLTS are team projects.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Built with
 
-### `npm test`
+React 18, React Router 6 and plain CSS, hosted on Vercel.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Run it locally
 
-### `npm run build`
+```bash
+npm install
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Then open http://localhost:3000.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Project text is in `src/Data/projectData.js`.
+- Email, social, paper and resume links are in `src/Data/profile.js`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Contact
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+[LinkedIn](https://www.linkedin.com/in/kirtan~soni/) · [GitHub](https://github.com/kirtan-15)

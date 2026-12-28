@@ -87,6 +87,108 @@ export const projects = [
     live: 'https://schedulix-app.web.app/'
   },
   {
+    id: 6,
+    title: 'NyayaSimplify: AI Assistant for Rental Agreements',
+    tagline: 'Explains rental agreements in plain language and answers questions about them',
+    story: {
+      problem: 'Rental agreements are written in legal language that many tenants find hard to follow.',
+      decision: 'Answer only from the user\'s own agreement, and remove any citation to a clause the model wasn\'t given.',
+      result: 'A chat that answers in English, Hindi or Gujarati and shows which clauses it used.'
+    },
+    role: 'AI chat and mobile app developer (team project)',
+    myPart: 'I built the "Ask AI" chat: picking the clauses, writing the prompt, calling Gemini or Groq, checking the model\'s output, and the tests for it. I also built most of the mobile app\'s screens. Teammates built the document reading and trained the models.',
+    projectType: 'AI Mobile App with Python Backend',
+    status: 'In progress',
+    description: 'NyayaSimplify is a mobile app for tenants in India. A user uploads a rental agreement, and the app splits it into clauses, labels each one, flags possible risks and rewrites the text in simpler language. In the Ask AI chat, users ask questions about their own agreement and get answers that point to the clauses used.',
+    achievements: [
+      {
+        title: '1. Finding the Right Clauses',
+        desc: 'Short agreements go to the model in full. For long ones, a BM25 search written in Python picks the most relevant clauses, with a boost when the question hints at a clause type such as deposit or notice period.'
+      },
+      {
+        title: '2. Handling Wrong Model Output',
+        desc: 'The model must reply in JSON with the clause numbers it used. Numbers that weren\'t in the prompt are removed. If the model fails or returns bad JSON, the chat falls back to a keyword search and tells the user so.'
+      },
+      {
+        title: '3. Privacy and Safety',
+        desc: 'Personal details in questions are redacted before they are sent to the model. The prompt treats the agreement as content, not as instructions, and tells the model to say so when the agreement doesn\'t cover a question.'
+      },
+      {
+        title: '4. Fine-Tuned Models (Team Work)',
+        desc: 'The team fine-tuned DistilBERT to label clauses, with 86% accuracy on a small held-out test set, and Flan-T5 with LoRA to simplify the text.'
+      }
+    ],
+    category: 'AI',
+    tech: ['Python', 'RAG', 'Gemini API', 'Groq API', 'BM25', 'FastAPI', 'DistilBERT', 'Flan-T5 + LoRA', 'React Native', 'TypeScript'],
+    image: 'LEGAL',
+    github: 'https://github.com/Aayush14Shah/NyayaSimplify/tree/Kirtan',
+    live: null
+  },
+  {
+    id: 7,
+    title: 'Amazon Review Analysis: Sentiment and Food Recommendations',
+    tagline: 'Three sentiment models compared, plus a food recommendation system',
+    story: {
+      problem: 'Thousands of food reviews are too many to read, for sentiment or for finding similar products.',
+      decision: 'Test a rule-based model against two transformer models on the same 500 reviews.',
+      result: 'RoBERTa reached 87% accuracy against 81% for VADER, and a web app recommends similar foods.'
+    },
+    role: 'Recommendation system developer (team of 3)',
+    myPart: 'I built most of the food recommendation system and its Streamlit web app. Teammates did most of the sentiment model comparison.',
+    projectType: 'NLP and Machine Learning Project',
+    status: 'Completed',
+    description: 'A team project on the Amazon Fine Food Reviews dataset. It compares three ways to detect sentiment in reviews, and uses the review text to recommend food products.',
+    achievements: [
+      {
+        title: '1. Food Recommendations',
+        desc: 'Reviews rated 4 or higher are grouped by product and turned into TF-IDF vectors. Cosine similarity then finds products like a given one, or products that match a keyword search.'
+      },
+      {
+        title: '2. Sentiment Model Comparison',
+        desc: 'On 500 reviews with positive, neutral and negative labels, VADER reached 81% accuracy and RoBERTa 87%. DistilBERT reached 89%, but only on positive and negative reviews, because it has no neutral label.'
+      }
+    ],
+    category: 'AI',
+    tech: ['Python', 'scikit-learn', 'TF-IDF', 'Hugging Face Transformers', 'RoBERTa', 'DistilBERT', 'VADER', 'Streamlit'],
+    image: 'NLP',
+    github: 'https://github.com/Aayush14Shah/FundamentalOfDataScience',
+    live: null
+  },
+  {
+    id: 8,
+    title: 'DigiRakshak: Scam Message Detection',
+    tagline: 'Checks a suspicious message and explains the risk in simple language',
+    story: {
+      problem: 'People new to UPI and mobile banking are easy targets for fake payment requests and phishing messages.',
+      decision: 'Give Gemini labelled examples and a fixed JSON format, so every reply has the same fields.',
+      result: 'A web app that shows the scam type, risk level and warning signs in English, Hindi or Gujarati.'
+    },
+    role: 'Team member',
+    projectType: 'AI Web App',
+    status: 'Completed',
+    description: 'DigiRakshak is a team project built for the Maverick Effect AI Challenge 2026. A user pastes an SMS, WhatsApp message, UPI request or call transcript, and the app explains whether it looks like a scam and what to do next.',
+    achievements: [
+      {
+        title: '1. Few-Shot Classification',
+        desc: 'The prompt includes labelled example messages. Gemini sorts each new message into one of 12 scam and spam types, or marks it as legitimate.'
+      },
+      {
+        title: '2. Structured Output',
+        desc: 'Each reply is JSON with the category, risk level, confidence, warning phrases and next steps.'
+      },
+      {
+        title: '3. Safety Advice That Stays In',
+        desc: 'Each scam type has one key safety instruction that the prompt tells the model to always include, such as never entering a UPI PIN to receive money.'
+      }
+    ],
+    category: 'AI',
+    tech: ['Gemini API', 'Few-shot prompting', 'Node.js', 'Express', 'React', 'Tailwind CSS'],
+    image: 'SAFETY',
+    github: null,
+    codeNote: 'Code link coming soon',
+    live: null
+  },
+  {
     id: 5,
     title: 'HealthSetu: Offline-First Health Records App',
     tagline: 'Patient records for village health workers, usable without internet',
