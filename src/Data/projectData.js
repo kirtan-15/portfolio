@@ -103,7 +103,7 @@ export const projects = [
     achievements: [
       {
         title: '1. Finding the Right Clauses',
-        desc: 'Short agreements go to the model in full. For long ones, a keyword search written in Python picks the most relevant clauses, with a boost when the question hints at a clause type such as deposit or notice period.'
+        desc: 'Short agreements go to the model in full. For long ones, a BM25 keyword search written in Python picks the most relevant clauses, with a boost when the question hints at a clause type such as deposit or notice period.'
       },
       {
         title: '2. Handling Wrong Model Output',
@@ -119,7 +119,7 @@ export const projects = [
       }
     ],
     category: 'AI',
-    tech: ['Python', 'Gemini API', 'FastAPI', 'DistilBERT', 'Flan-T5 + LoRA', 'React Native', 'TypeScript'],
+    tech: ['Python', 'RAG', 'BM25', 'Gemini API', 'FastAPI', 'DistilBERT', 'Flan-T5 + LoRA', 'React Native', 'TypeScript'],
     image: 'LEGAL',
     github: 'https://github.com/Aayush14Shah/NyayaSimplify/tree/Kirtan',
     live: null

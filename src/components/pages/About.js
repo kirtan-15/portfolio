@@ -38,7 +38,7 @@ const About = () => {
   const achievements = [
     {
       title: 'The Security Landscape of Cloud 3.0: From Intelligent Automation to Expanding Attack Surfaces',
-      description: 'Research paper, 2026. Compares the security challenges of Cloud 2.0 and Cloud 3.0, including the new risks that AI-driven automation and edge computing bring. Written with Kashyap Chauhan, Deep Solanki and Jigar Gajjar.',
+      description: 'ICAICS-26, Ahmedabad, March 2026. Compares the security challenges of Cloud 2.0 and Cloud 3.0, including the new risks that AI-driven automation and edge computing bring. Written with Kashyap Chauhan, Deep Solanki and Jigar Gajjar.',
       link: profile.paperLink,
       linkText: 'Read paper'
     },
@@ -51,7 +51,7 @@ const About = () => {
   ];
 
   const skills = {
-    ai: ['Python', 'Gemini API', 'Prompt design', 'Structured output parsing', 'scikit-learn'],
+    ai: ['Python', 'RAG', 'BM25 search', 'Gemini API', 'Prompt design', 'Structured output parsing', 'scikit-learn'],
     frontend: ['React', 'Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Responsive design'],
     backend: ['Node.js', 'Express', 'REST API', 'Authentication systems', 'API Integration'],
     mobile: ['Android Development', 'Kotlin', 'React Native', 'Android Studio', 'Mobile UI/UX', 'Firebase Integration'],
