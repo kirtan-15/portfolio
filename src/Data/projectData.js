@@ -184,8 +184,7 @@ export const projects = [
     category: 'AI',
     tech: ['Gemini API', 'Few-shot prompting', 'Node.js', 'Express', 'React', 'Tailwind CSS'],
     image: 'SAFETY',
-    github: null,
-    codeNote: 'Code link coming soon',
+    github: 'https://github.com/Aayush14Shah/DigiRakshak',
     live: null
   },
   {
@@ -195,12 +194,13 @@ export const projects = [
     story: {
       problem: 'Village health workers need patient records in places with no internet connection.',
       decision: 'Save every record on the phone first, then sync to Firebase once the connection returns.',
-      result: 'A 20+ screen Android app that works offline, in English, Hindi and Gujarati.'
+      result: 'A 20+ screen Android app that keeps patient records available offline, in English, Hindi and Gujarati.'
     },
-    role: 'Android Developer',
+    role: 'Android Developer (team project)',
+    myPart: 'I built sign-up and most of the login screen, checkup booking, home visit requests, the emergency (SOS) list for health workers, and switching between languages. I also worked on the home screens for villagers and health workers. A teammate built the offline storage and sync.',
     projectType: 'Android Health Records App',
     status: 'Completed',
-    description: 'HealthSetu is a native Android app that lets village health workers keep patient profiles, vitals, medicines, allergies and vaccinations on their phone. Everything works without an internet connection, and records sync to Firebase when the phone is back online.',
+    description: 'HealthSetu is a native Android app that lets village health workers keep patient profiles, vitals, medicines, allergies and vaccinations on their phone. Patient records are saved on the phone and sync to Firebase when it is back online. Login, bookings and home visit requests need a connection.',
     achievements: [
       {
         title: '1. Offline First',
@@ -218,7 +218,7 @@ export const projects = [
     category: 'mobile',
     tech: ['Kotlin', 'Android SDK', 'Room', 'Kotlin Flow', 'Firebase'],
     image: 'HEALTH',
-    github: null,
+    github: 'https://github.com/LJ-ANK/HealthSetu',
     live: null
   },
   {
