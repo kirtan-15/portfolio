@@ -155,73 +155,6 @@ export const projects = [
     live: null
   },
   {
-    id: 8,
-    title: 'DigiRakshak: Scam Message Detection',
-    tagline: 'Checks a suspicious message and explains the risk in simple language',
-    story: {
-      problem: 'People new to UPI and mobile banking are easy targets for fake payment requests and phishing messages.',
-      decision: 'Give Gemini labelled examples and a fixed JSON format, so every reply has the same fields.',
-      result: 'A web app that shows the scam type, risk level and warning signs in English, Hindi or Gujarati.'
-    },
-    role: 'Team member',
-    projectType: 'AI Web App',
-    status: 'Completed',
-    description: 'DigiRakshak is a team project built for the Maverick Effect AI Challenge 2026. A user pastes an SMS, WhatsApp message, UPI request or call transcript, and the app explains whether it looks like a scam and what to do next.',
-    achievements: [
-      {
-        title: '1. Few-Shot Classification',
-        desc: 'The prompt includes labelled example messages. Gemini sorts each new message into one of 12 scam and spam types, or marks it as legitimate.'
-      },
-      {
-        title: '2. Structured Output',
-        desc: 'Each reply is JSON with the category, risk level, confidence, warning phrases and next steps.'
-      },
-      {
-        title: '3. Safety Advice That Stays In',
-        desc: 'Each scam type has one key safety instruction that the prompt tells the model to always include, such as never entering a UPI PIN to receive money.'
-      }
-    ],
-    category: 'AI',
-    tech: ['Gemini API', 'Few-shot prompting', 'Node.js', 'Express', 'React', 'Tailwind CSS'],
-    image: 'SAFETY',
-    github: 'https://github.com/Aayush14Shah/DigiRakshak',
-    live: null
-  },
-  {
-    id: 5,
-    title: 'HealthSetu: Offline-First Health Records App',
-    tagline: 'Patient records for village health workers, usable without internet',
-    story: {
-      problem: 'Village health workers need patient records in places with no internet connection.',
-      decision: 'Save every record on the phone first, then sync to Firebase once the connection returns.',
-      result: 'A 20+ screen Android app that keeps patient records available offline, in English, Hindi and Gujarati.'
-    },
-    role: 'Android Developer (team project)',
-    myPart: 'I built sign-up and most of the login screen, checkup booking, home visit requests, the emergency (SOS) list for health workers, and switching between languages. I also worked on the home screens for villagers and health workers. A teammate built the offline storage and sync.',
-    projectType: 'Android Health Records App',
-    status: 'Completed',
-    description: 'HealthSetu is a native Android app that lets village health workers keep patient profiles, vitals, medicines, allergies and vaccinations on their phone. Patient records are saved on the phone and sync to Firebase when it is back online. Login, bookings and home visit requests need a connection.',
-    achievements: [
-      {
-        title: '1. Offline First',
-        desc: 'Every record is saved to a Room database on the phone first and read back as Kotlin Flow, so screens update on their own and the data stays available offline.'
-      },
-      {
-        title: '2. Sync When Online',
-        desc: 'Records sync to Firebase once the connection returns.'
-      },
-      {
-        title: '3. Built for Field Work',
-        desc: 'QR-based health cards, vaccination due-date tracking, and English, Hindi and Gujarati support.'
-      }
-    ],
-    category: 'mobile',
-    tech: ['Kotlin', 'Android SDK', 'Room', 'Kotlin Flow', 'Firebase'],
-    image: 'HEALTH',
-    github: 'https://github.com/LJ-ANK/HealthSetu',
-    live: null
-  },
-  {
     id: 2,
     title: 'SCMS: Smart Corporate Management System',
     tagline: 'Employees, attendance, payroll, and projects in one role-based MEAN-stack platform',
@@ -289,45 +222,6 @@ export const projects = [
     live: null
   },
   {
-    id: 3,
-    title: 'Museek: Unified Music Streaming Platform',
-    tagline: 'Music from several sources in one player',
-    story: {
-      problem: 'Spotify, Jamendo and YouTube all return song data in different formats.',
-      decision: 'Convert every source to one format before it reaches the player.',
-      result: 'Music from several sources in one player, with likes and playlists.'
-    },
-    role: 'Full-Stack Developer (team of 3)',
-    myPart: 'Login and signup, song management, likes and playlists, search, and the admin analytics.',
-    projectType: 'Music Streaming Web App',
-    status: 'Completed',
-    description: 'Museek is a full-stack music streaming app. It brings together music from Spotify, Jamendo and YouTube, and lets admins upload and manage their own songs.',
-    achievements: [
-      {
-        title: '1. Custom Audio Streaming Engine',
-        desc: 'Implemented a partial content streaming system using HTTP Range headers, ensuring instant playback and reduced bandwidth by streaming audio chunks.'
-      },
-      {
-        title: '2. Multi-Source API Orchestration',
-        desc: 'Developed a middleware mapping layer that standardizes metadata from Spotify, Jamendo, and YouTube APIs into a single unified format.'
-      },
-      {
-        title: '3. Data Visualization & Analytics',
-        desc: 'Built an Admin Dashboard that processes thousands of records using Mongoose aggregation pipelines, rendering real-time playback trends via Chart.js.'
-      }
-    ],
-    modules: [
-      'Multi-Source Discovery: Integrated Spotify & Jamendo catalogs',
-      'Dynamic Playback: Custom audio player with queue management',
-      'Music Management: Secure MP3/WAV uploads using Multer'
-    ],
-    category: 'fullstack',
-    tech: ['React 19', 'Node.js', 'Express', 'MongoDB', 'Chart.js', 'Tailwind CSS'],
-    image: 'MUSIC',
-    github: 'https://github.com/Aayush14Shah/musicStreaming-Museek',
-    live: null
-  },
-  {
     id: 4,
     title: 'Student Backlog Tracking System (BLTS)',
     tagline: 'Student progress across semesters, from Excel and CSV files',
@@ -365,6 +259,112 @@ export const projects = [
     image: 'DATA',
     github: null,
     codeNote: 'Code not shared, because this project handles student personal data',
+    live: null
+  },
+  {
+    id: 8,
+    title: 'DigiRakshak: Scam Message Detection',
+    tagline: 'Checks a suspicious message and explains the risk in simple language',
+    story: {
+      problem: 'People new to UPI and mobile banking are easy targets for fake payment requests and phishing messages.',
+      decision: 'Give Gemini labelled examples and a fixed JSON format, so every reply has the same fields.',
+      result: 'A web app that shows the scam type, risk level and warning signs in English, Hindi or Gujarati.'
+    },
+    role: 'Team member',
+    projectType: 'AI Web App',
+    status: 'Completed',
+    description: 'DigiRakshak is a team project built for the Maverick Effect AI Challenge 2026. A user pastes an SMS, WhatsApp message, UPI request or call transcript, and the app explains whether it looks like a scam and what to do next.',
+    achievements: [
+      {
+        title: '1. Few-Shot Classification',
+        desc: 'The prompt includes labelled example messages. Gemini sorts each new message into one of 12 scam and spam types, or marks it as legitimate.'
+      },
+      {
+        title: '2. Structured Output',
+        desc: 'Each reply is JSON with the category, risk level, confidence, warning phrases and next steps.'
+      },
+      {
+        title: '3. Safety Advice That Stays In',
+        desc: 'Each scam type has one key safety instruction that the prompt tells the model to always include, such as never entering a UPI PIN to receive money.'
+      }
+    ],
+    category: 'AI',
+    tech: ['Gemini API', 'Few-shot prompting', 'Node.js', 'Express', 'React', 'Tailwind CSS'],
+    image: 'SAFETY',
+    github: 'https://github.com/Aayush14Shah/DigiRakshak',
+    live: null
+  },
+  {
+    id: 5,
+    title: 'HealthSetu: Offline-First Health Records App',
+    tagline: 'Patient records for village health workers, usable without internet',
+    story: {
+      problem: 'Village health workers need patient records in places with no internet connection.',
+      decision: 'Save every record on the phone first, then sync to Firebase once the connection returns.',
+      result: 'A 20+ screen Android app that keeps patient records available offline, in English, Hindi and Gujarati.'
+    },
+    role: 'Android Developer (team project)',
+    myPart: 'I built sign-up and most of the login screen, checkup booking, home visit requests, the emergency (SOS) list for health workers, and switching between languages. I also worked on the home screens for villagers and health workers. A teammate built the offline storage and sync.',
+    projectType: 'Android Health Records App',
+    status: 'Completed',
+    description: 'HealthSetu is a native Android app that lets village health workers keep patient profiles, vitals, medicines, allergies and vaccinations on their phone. Patient records are saved on the phone and sync to Firebase when it is back online. Login, bookings and home visit requests need a connection.',
+    achievements: [
+      {
+        title: '1. Offline First',
+        desc: 'Every record is saved to a Room database on the phone first and read back as Kotlin Flow, so screens update on their own and the data stays available offline.'
+      },
+      {
+        title: '2. Sync When Online',
+        desc: 'Records sync to Firebase once the connection returns.'
+      },
+      {
+        title: '3. Built for Field Work',
+        desc: 'QR-based health cards, vaccination due-date tracking, and English, Hindi and Gujarati support.'
+      }
+    ],
+    category: 'mobile',
+    tech: ['Kotlin', 'Android SDK', 'Room', 'Kotlin Flow', 'Firebase'],
+    image: 'HEALTH',
+    github: 'https://github.com/LJ-ANK/HealthSetu',
+    live: null
+  },
+  {
+    id: 3,
+    title: 'Museek: Unified Music Streaming Platform',
+    tagline: 'Music from several sources in one player',
+    story: {
+      problem: 'Spotify, Jamendo and YouTube all return song data in different formats.',
+      decision: 'Convert every source to one format before it reaches the player.',
+      result: 'Music from several sources in one player, with likes and playlists.'
+    },
+    role: 'Full-Stack Developer (team of 3)',
+    myPart: 'Login and signup, song management, likes and playlists, search, and the admin analytics.',
+    projectType: 'Music Streaming Web App',
+    status: 'Completed',
+    description: 'Museek is a full-stack music streaming app. It brings together music from Spotify, Jamendo and YouTube, and lets admins upload and manage their own songs.',
+    achievements: [
+      {
+        title: '1. Custom Audio Streaming Engine',
+        desc: 'Implemented a partial content streaming system using HTTP Range headers, ensuring instant playback and reduced bandwidth by streaming audio chunks.'
+      },
+      {
+        title: '2. Multi-Source API Orchestration',
+        desc: 'Developed a middleware mapping layer that standardizes metadata from Spotify, Jamendo, and YouTube APIs into a single unified format.'
+      },
+      {
+        title: '3. Data Visualization & Analytics',
+        desc: 'Built an Admin Dashboard that processes thousands of records using Mongoose aggregation pipelines, rendering real-time playback trends via Chart.js.'
+      }
+    ],
+    modules: [
+      'Multi-Source Discovery: Integrated Spotify & Jamendo catalogs',
+      'Dynamic Playback: Custom audio player with queue management',
+      'Music Management: Secure MP3/WAV uploads using Multer'
+    ],
+    category: 'fullstack',
+    tech: ['React 19', 'Node.js', 'Express', 'MongoDB', 'Chart.js', 'Tailwind CSS'],
+    image: 'MUSIC',
+    github: 'https://github.com/Aayush14Shah/musicStreaming-Museek',
     live: null
   }
 ];
