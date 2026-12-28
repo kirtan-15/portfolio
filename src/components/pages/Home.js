@@ -1,36 +1,19 @@
 import React, { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { projects } from '../../Data/projectData';
-import { TypeWriter, initializeAnimations } from '../../utils/animations';
+import { initializeAnimations } from '../../utils/animations';
 import './Home.css';
 
 const Home = () => {
   const navigate = useNavigate();
-  const typewriterRef = useRef(null);
   const scrollAnimatorRef = useRef(null);
 
   useEffect(() => {
-    document.title = 'Kirtan Soni | Full Stack Developer';
+    document.title = 'Kirtan Soni | Software Developer';
     
     // Initialize animations
     scrollAnimatorRef.current = initializeAnimations();
     
-    // Initialize typewriter effect for subtitle
-    if (typewriterRef.current) {
-      const words = [
-        'Full Stack Developer',
-        'Software Engineering Enthusiast',
-        'Problem Solver',
-        'Code Architect'
-      ];
-      const typewriter = new TypeWriter(typewriterRef.current, words, {
-        speed: 100,
-        deleteSpeed: 50,
-        pauseTime: 2000
-      });
-      typewriter.start();
-    }
-
     // Cleanup on unmount
     return () => {
       if (scrollAnimatorRef.current) {
@@ -54,31 +37,31 @@ const Home = () => {
               </div>
               
               <h1 className="hero-title text-reveal">
-                Hi, I am
-                <span className="text-gradient gradient-text-animated"> Kirtan</span>
+                Hi, I am{' '}
+                <span className="text-gradient gradient-text-animated">Kirtan</span>
               </h1>
               
-              <h2 className="hero-subtitle scroll-fade-in" ref={typewriterRef}>
-                Full Stack Developer & Software Engineering Enthusiast
+              <h2 className="hero-subtitle scroll-fade-in">
+                Software Developer, MSc IT student
               </h2>
               
               <p className="hero-description scroll-slide-right">
-                I help businesses and individuals bring their ideas to life through robust, scalable, and beautifully designed applications. Whether it's a web platform or a complex mobile application, I deliver high-quality solutions tailored to your unique needs.
+                I build Android and web apps for real problems, like making a college timetable with no clashes and no gaps in a student's day. I'm looking for software roles, with a preference for AI engineering.
               </p>
               
               <div className="hero-cta stagger-container">
                 <button 
                   className="btn btn-primary hover-lift btn-animated stagger-item"
-                  onClick={() => navigate('/contact')}
-                >
-                  <span>Hire Me</span>
-                  <span className="btn-icon">-></span>
-                </button>
-                <button 
-                  className="btn btn-secondary hover-lift btn-animated stagger-item"
                   onClick={() => navigate('/projects')}
                 >
                   <span>View My Work</span>
+                  <span className="btn-icon">→</span>
+                </button>
+                <button 
+                  className="btn btn-secondary hover-lift btn-animated stagger-item"
+                  onClick={() => navigate('/contact')}
+                >
+                  <span>Contact Me</span>
                 </button>
               </div>
             </div>
@@ -89,7 +72,7 @@ const Home = () => {
                   <span className="dot dot-red hover-scale"></span>
                   <span className="dot dot-yellow hover-scale"></span>
                   <span className="dot dot-green hover-scale"></span>
-                  <span className="code-title">secure-developer.js</span>
+                  <span className="code-title">developer.js</span>
                 </div>
                 <div className="code-content">
                   <pre className="code-block scroll-fade-in">
@@ -100,13 +83,9 @@ const Home = () => {
     web: "Angular & React",
     backend: "Node.js + MongoDB"
   },
-  focus: "Scalable & Elegant Solutions",
-  status: "Accepting New Clients",
-  availability: true
-};
-
-// Ready to transform your idea into reality
-developer.startProject();`}
+  lookingFor: "Software roles",
+  preference: "AI engineering"
+};`}
                   </pre>
                 </div>
               </div>
@@ -121,7 +100,7 @@ developer.startProject();`}
           <div className="section-header text-center">
             <h2 className="section-title text-gradient-hover scroll-slide-left">Featured Projects</h2>
             <p className="section-description scroll-slide-right">
-              Real-world applications solving actual business problems
+              The problem, the main decision, and what came out of it
             </p>
           </div>
 
@@ -150,6 +129,21 @@ developer.startProject();`}
                 <div className="project-content">
                   <h3 className="project-title-modern text-gradient-hover">{project.title}</h3>
                   <p className="project-tagline-modern">{project.tagline}</p>
+
+                  <div className="project-details">
+                    <div className="detail-section">
+                      <h4>Problem</h4>
+                      <p>{project.story.problem}</p>
+                    </div>
+                    <div className="detail-section">
+                      <h4>Key decision</h4>
+                      <p>{project.story.decision}</p>
+                    </div>
+                    <div className="detail-section">
+                      <h4>Result</h4>
+                      <p>{project.story.result}</p>
+                    </div>
+                  </div>
 
                   <div className="project-tech-modern">
                     {project.tech.slice(0, 4).map((tech, i) => (
@@ -196,20 +190,20 @@ developer.startProject();`}
       </section>
 
       {/* CTA Section */}
-      <section className="cta scroll-fade-in" style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border-color)' }}>
+      <section className="cta scroll-fade-in">
         <div className="container">
-          <div className="cta-content" style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto' }}>
-            <h2 className="cta-title text-shadow-glow scroll-slide-left" style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Ready to bring your ideas to life?</h2>
-            <p className="cta-description scroll-slide-right" style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '2rem' }}>
-              I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions. Let's build something amazing together.
+          <div className="cta-content">
+            <h2 className="cta-title">Want to talk about a role or a project?</h2>
+            <p className="cta-description">
+              I'm looking for software roles, with a preference for AI engineering.
             </p>
-            <div className="cta-buttons scroll-scale-in" style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
-              <button 
-                className="btn btn-primary btn-lg hover-lift btn-animated"
+            <div className="cta-buttons">
+              <button
+                className="btn btn-lg hover-lift"
                 onClick={() => navigate('/contact')}
               >
-                <span>Hire Me Today</span>
-                <span className="btn-icon">-></span>
+                <span>Contact Me</span>
+                <span className="btn-icon">→</span>
               </button>
             </div>
           </div>

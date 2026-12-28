@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { profile } from '../../Data/profile';
 import './Contact.css';
 
 const Contact = () => {
@@ -10,7 +11,7 @@ const Contact = () => {
 
   const [status, setStatus] = useState({ type: '', message: '' });
   const contactEndpoint = process.env.REACT_APP_CONTACT_ENDPOINT;
-  const inboxEmail = 'kirtan0318@gmail.com';
+  const inboxEmail = profile.email;
 
   useEffect(() => {
     document.title = 'Contact | Kirtan Soni';
@@ -110,7 +111,7 @@ const Contact = () => {
         <header className="page-header animate-fade-in-up">
           <h1 className="page-title">Get In Touch</h1>
           <p className="page-subtitle">
-            Have a project or idea? Let's talk!
+            Hiring, or want to talk about a project? Send me a message.
           </p>
         </header>
 
@@ -121,14 +122,17 @@ const Contact = () => {
               Available for opportunities
             </div>
             <div className="contact-intro">
-              <h2>Tell me what you want to build.</h2>
+              <h2>Open to software roles</h2>
               <p>
-                Share a project idea, collaboration opportunity, or role that fits full-stack,
-                Android, API, or cloud-backed product work.
+                I'm looking for software roles, with a preference for AI engineering.
+                You can also write to me about a project or a collaboration.
               </p>
             </div>
             <div className="response-time">
-              <p><strong>Inbox:</strong> messages are prepared for {inboxEmail}. Add a contact endpoint in production for automatic delivery.</p>
+              <p>
+                <strong>Email:</strong> <a href={`mailto:${inboxEmail}`}>{inboxEmail}</a>
+                {!contactEndpoint && '. The form opens your email app with the message filled in.'}
+              </p>
             </div>
           </aside>
 

@@ -84,8 +84,13 @@
   transform: scale(1.2) rotate(5deg);
 }
 
+.project-card-v2 .project-details {
+  margin-bottom: 1.5rem;
+}
+
 .card-overlay {
   position: absolute;
+  z-index: 2;
   top: 0;
   left: 0;
   width: 100%;

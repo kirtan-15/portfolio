@@ -1,11 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { profile } from '../../Data/profile';
 import './Footer.css';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-
+  const findMe = [
+    { name: 'GitHub', url: profile.github },
+    { name: 'LinkedIn', url: profile.linkedin },
+    { name: 'Resume', url: profile.resume }
+  ].filter((link) => link.url);
 
   const quickLinks = [
     { name: 'Home', path: '/' },
@@ -26,7 +31,7 @@ const Footer = () => {
                 <span className="logo-dot">.</span>
               </Link>
               <p className="footer-tagline">
-                Full Stack Developer specializing in secure, scalable web applications.
+                Software developer building Android and web apps, most interested in AI engineering.
               </p>
             </div>
 
@@ -44,22 +49,17 @@ const Footer = () => {
               </ul>
             </div>
 
-            {/* Services */}
+            {/* Find Me */}
             <div className="footer-section">
-              <h3 className="footer-title">Services</h3>
+              <h3 className="footer-title">Find Me</h3>
               <ul className="footer-links">
-                <li>
-                  <span className="footer-text">Full Stack Development</span>
-                </li>
-                <li>
-                  <span className="footer-text">Mobile Development</span>
-                </li>
-                <li>
-                  <span className="footer-text">AI Integration</span>
-                </li>
-                <li>
-                  <span className="footer-text">Custom Software Solutions</span>
-                </li>
+                {findMe.map((link) => (
+                  <li key={link.name}>
+                    <a href={link.url} target="_blank" rel="noopener noreferrer" className="footer-link">
+                      {link.name}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -68,15 +68,12 @@ const Footer = () => {
               <h3 className="footer-title">Get In Touch</h3>
               <ul className="footer-links">
                 <li>
-                  <a href="mailto:kirtan0318@gmail.com" className="footer-link">
-                    kirtan0318@gmail.com
+                  <a href={`mailto:${profile.email}`} className="footer-link">
+                    {profile.email}
                   </a>
                 </li>
                 <li>
                   <span className="footer-text">📍 Gujarat, India</span>
-                </li>
-                <li>
-                  <span className="footer-text">🕐 Available Mon-Fri</span>
                 </li>
               </ul>
             </div>
@@ -88,7 +85,7 @@ const Footer = () => {
               © {currentYear} Kirtan Soni. All rights reserved.
             </p>
             <p className="footer-credit">
-              Built with <span className="heart">❤️</span> using React & Security Best Practices
+              Built with React
             </p>
           </div>
         </div>

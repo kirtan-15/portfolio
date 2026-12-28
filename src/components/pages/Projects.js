@@ -27,21 +27,10 @@ const Projects = () => {
     <div className="projects-page">
       <div className="container">
         <header className="page-header animate-fade-in-up">
-          <h1 className="page-title text-gradient-hover">Featured Work</h1>
+          <h1 className="page-title text-gradient-hover">Projects</h1>
           <p className="page-subtitle scroll-slide-right">
-            A collection of industrial-grade applications and algorithmic solutions.
+            For each one: the problem, the main decision, and what came out of it.
           </p>
-          <div className="projects-description scroll-fade-in">
-            <p className="stagger-item">
-              Each project represents a unique challenge solved through careful planning, modern technologies, 
-              and attention to detail. From full-stack web applications to mobile solutions, these projects 
-              showcase my ability to transform ideas into functional, user-friendly digital experiences.
-            </p>
-            <p className="stagger-item">
-              Built with modern frameworks and best practices, focusing on performance, scalability, 
-              and maintainable code architecture.
-            </p>
-          </div>
         </header>
 
         <div className="projects-grid stagger-container">
@@ -52,15 +41,38 @@ const Projects = () => {
               onClick={() => navigate(`/projects/${project.id}`)}
             >
               <div className="card-image">
-                <span className="project-emoji animate-float">{project.image}</span>
+                {project.screenshots ? (
+                  <img
+                    className="project-thumb"
+                    src={project.screenshots[0].src}
+                    alt={project.title}
+                    loading="lazy"
+                  />
+                ) : (
+                  <span className="project-emoji animate-float">{project.image}</span>
+                )}
                 <div className="card-overlay">
-                  <span className="view-text hover-glow">View Details -></span>
+                  <span className="view-text hover-glow">View Details →</span>
                 </div>
               </div>
               <div className="card-body">
-                <div className="card-category animate-pulse">{project.category.toUpperCase()}</div>
+                <div className="card-category">{project.category.toUpperCase()}</div>
                 <h3 className="card-title text-gradient-hover">{project.title}</h3>
                 <p className="card-tagline">{project.tagline}</p>
+                <div className="project-details">
+                  <div className="detail-section">
+                    <h4>Problem</h4>
+                    <p>{project.story.problem}</p>
+                  </div>
+                  <div className="detail-section">
+                    <h4>Key decision</h4>
+                    <p>{project.story.decision}</p>
+                  </div>
+                  <div className="detail-section">
+                    <h4>Result</h4>
+                    <p>{project.story.result}</p>
+                  </div>
+                </div>
                 <div className="card-tech">
                   {project.tech.slice(0, 3).map((t, i) => (
                     <span key={i} className="tech-tag hover-scale">{t}</span>

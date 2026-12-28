@@ -50,6 +50,13 @@ const ProjectDetails = () => {
               <p>{project.description}</p>
             </section>
 
+            {project.myPart && (
+              <section className="details-section">
+                <h2>My Part</h2>
+                <p>{project.myPart}</p>
+              </section>
+            )}
+
             {project.problemSolution && (
               <section className="details-section">
                 <h2>Problem &amp; Solution</h2>
@@ -96,7 +103,7 @@ const ProjectDetails = () => {
             )}
 
             <section className="details-section">
-              <h2>Key Achievements & Advanced Features</h2>
+              <h2>How It Works</h2>
               <div className="achievements-list">
                 {project.achievements.map((ach, idx) => (
                   <div key={idx} className="achievement-item">
@@ -157,7 +164,7 @@ const ProjectDetails = () => {
                 <>
                   <h3>Project Links</h3>
                   <div className="action-buttons">
-                    <span className="locked-btn">🔒 Private Repository</span>
+                    <span className="locked-btn">{project.codeNote || 'Code not public yet'}</span>
                   </div>
                 </>
               )}

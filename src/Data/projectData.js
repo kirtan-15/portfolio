@@ -3,7 +3,12 @@ export const projects = [
     id: 1,
     title: 'Schedulix AI: Automated Academic Timetable Generation & Academic Operations Platform',
     tagline: 'A multi-role Android app generating conflict-free, gap-free academic timetables',
-    role: 'Lead Developer & Architect',
+    story: {
+      problem: 'Colleges build weekly timetables by hand, and students are left with free gaps between lectures.',
+      decision: 'Pack each day\'s lectures back to back in the engine itself, and let Gemini only rank changes already checked as valid.',
+      result: 'Timetables with no gaps in a student\'s day, from an app that still works without the AI.'
+    },
+    role: 'Sole Developer',
     projectType: 'Android Timetable Management System',
     status: 'Completed',
     description: 'Schedulix AI is an Android timetable management system built for engineering colleges, where building a weekly schedule by hand means juggling faculty availability, room capacity, visiting-faculty windows, daily load limits, and — the part everyone actually notices — avoiding a student\'s day having a lecture, then two free slots, then another lecture. Most of the effort went into the scheduling engine: ~4,000 lines of purpose-written Kotlin (no scheduling library) using a block-based construction strategy that makes gaps structurally impossible, backed by a constraint graph for resolving the conflicts that do appear during editing. On top of that sits a three-role app (Admin / Faculty / Student) with resource management, timetable publishing and edit history, attendance, reports with PDF/CSV export, and an optional AI assist that ranks already-validated schedule adjustments. The decision I\'d point at first: the AI never generates a timetable — all candidate moves are computed and validated by deterministic Kotlin first; the model is only asked to rank moves that are already legal, and if exactly one legal move exists, the API isn\'t called at all.',
@@ -82,10 +87,49 @@ export const projects = [
     live: 'https://schedulix-app.web.app/'
   },
   {
+    id: 5,
+    title: 'HealthSetu: Offline-First Health Records App',
+    tagline: 'Patient records for village health workers, usable without internet',
+    story: {
+      problem: 'Village health workers need patient records in places with no internet connection.',
+      decision: 'Save every record on the phone first, then sync to Firebase once the connection returns.',
+      result: 'A 20+ screen Android app that works offline, in English, Hindi and Gujarati.'
+    },
+    role: 'Android Developer',
+    projectType: 'Android Health Records App',
+    status: 'Completed',
+    description: 'HealthSetu is a native Android app that lets village health workers keep patient profiles, vitals, medicines, allergies and vaccinations on their phone. Everything works without an internet connection, and records sync to Firebase when the phone is back online.',
+    achievements: [
+      {
+        title: '1. Offline First',
+        desc: 'Every record is saved to a Room database on the phone first and read back as Kotlin Flow, so screens update on their own and the data stays available offline.'
+      },
+      {
+        title: '2. Sync When Online',
+        desc: 'Records sync to Firebase once the connection returns.'
+      },
+      {
+        title: '3. Built for Field Work',
+        desc: 'QR-based health cards, vaccination due-date tracking, and English, Hindi and Gujarati support.'
+      }
+    ],
+    category: 'mobile',
+    tech: ['Kotlin', 'Android SDK', 'Room', 'Kotlin Flow', 'Firebase'],
+    image: 'HEALTH',
+    github: null,
+    live: null
+  },
+  {
     id: 2,
     title: 'SCMS: Smart Corporate Management System',
     tagline: 'Employees, attendance, payroll, and projects in one role-based MEAN-stack platform',
-    role: 'Full-Stack Developer',
+    story: {
+      problem: 'In small companies, attendance, leave and payroll are often spread across spreadsheets, email and chat.',
+      decision: 'Check the distance from the office at every check-in, and pass approvals up when a manager is away.',
+      result: 'One web app for HR, managers and employees. I built the check-in, approval and employee management parts.'
+    },
+    role: 'Full-Stack Developer (team of 3)',
+    myPart: 'Check-in and attendance, the approval flow, employee, HR, manager, department and designation management, and role-based access. The payroll engine and the tests were built by a teammate.',
     projectType: 'Full-Stack Corporate Management System',
     status: 'Completed',
     description: 'SCMS is a full-stack Corporate Management System that brings employee records, attendance, leave approvals, payroll, and project/task tracking into a single role-based web application. It replaces the scattered spreadsheets and manual paperwork typically used to run day-to-day HR and operations in a small-to-medium company. In such organizations, attendance is tracked manually, leave requests move over email or chat, payroll is calculated in spreadsheets, and task ownership is unclear — leading to data inconsistencies, approval delays, human errors in salary calculation, and no single source of truth for employee information. SCMS addresses this with a centralized platform where admins/HR onboard employees with structured records, employees check in/out with GPS-verified attendance and apply for leaves online, managers approve through a defined workflow with audit trails, payroll is computed automatically from configurable salary components, and projects, tasks, time logs, and workload views stay in the same system.',
@@ -145,11 +189,17 @@ export const projects = [
   {
     id: 3,
     title: 'Museek: Unified Music Streaming Platform',
-    tagline: 'High-performance audio streaming with multi-source API integration',
-    role: 'Full-Stack Developer',
-    projectType: 'High-Performance Media Streaming App',
+    tagline: 'Music from several sources in one player',
+    story: {
+      problem: 'Spotify, Jamendo and YouTube all return song data in different formats.',
+      decision: 'Convert every source to one format before it reaches the player.',
+      result: 'Music from several sources in one player, with likes and playlists.'
+    },
+    role: 'Full-Stack Developer (team of 3)',
+    myPart: 'Login and signup, song management, likes and playlists, search, and the admin analytics.',
+    projectType: 'Music Streaming Web App',
     status: 'Completed',
-    description: 'Museek is a high-performance, full-stack music streaming platform designed to provide a seamless audio experience. It integrates multiple music sources, including Spotify, Jamendo, and YouTube, alongside a robust custom music management system.',
+    description: 'Museek is a full-stack music streaming app. It brings together music from Spotify, Jamendo and YouTube, and lets admins upload and manage their own songs.',
     achievements: [
       {
         title: '1. Custom Audio Streaming Engine',
@@ -178,34 +228,41 @@ export const projects = [
   {
     id: 4,
     title: 'Student Backlog Tracking System (BLTS)',
-    tagline: 'Browser-based data analytics for academic progress tracking',
-    role: 'Lead Developer',
-    projectType: 'Serverless Data Analytics Platform',
+    tagline: 'Student progress across semesters, from Excel and CSV files',
+    story: {
+      problem: 'Student results were spread across separate Excel and CSV files for each semester.',
+      decision: 'Merge the files inside the browser, so student data never leaves the computer.',
+      result: 'A dashboard showing which students are clear, have a backlog or are detained.'
+    },
+    role: 'Developer, data processing and reports (team of 2)',
+    myPart: 'I analysed the exam data and Official Result (OR) sheets, then built the part that extracts it: reading the files, combining each student\'s attempts into one record, and presenting it in the student journey report and the master Excel report. Separately, I helped the department prepare and manage its examination data, which was recognized with a Letter of Appreciation from LJ University.',
+    projectType: 'Browser-Based Web App',
     status: 'Completed',
-    description: 'A sophisticated, browser-based data visualization platform designed for educational institutions. BLTS solves the challenge of tracking student progress across multiple semesters using fragmented Excel/CSV data exports.',
+    description: 'BLTS is a browser-based tool for colleges. It merges the separate Excel and CSV exports of each semester and shows every student\'s progress in one place.',
     achievements: [
       {
-        title: '1. Intelligent Data Pipeline',
-        desc: 'Engineered a complex data-merging pipeline that normalizes fragmented Excel/CSV sheets using heuristic role detection and fuzzy matching algorithms.'
+        title: '1. Exam Data Extraction',
+        desc: 'Reads Official Result, pass and fail files in CSV or Excel, and tells them apart by file name. Enrolment numbers don\'t match across the files, so students are matched by name after cleaning up case and spacing.'
       },
       {
-        title: '2. Interactive Analytical Dashboard',
-        desc: 'Built a real-time KPI dashboard utilizing Recharts for dynamic visualizations of student status distributions (Clear/Backlog/Detained).'
+        title: '2. Dashboard and Reports',
+        desc: 'A dashboard charts how many students are clear, have a backlog or are detained. Each student has a report covering every exam attempt, and the whole batch exports to Excel.'
       },
       {
-        title: '3. Privacy-First Architecture',
-        desc: 'Designed a zero-server architecture where all data processing occurs locally in the browser, ensuring 100% data privacy for student records.'
+        title: '3. Runs in the Browser',
+        desc: 'There is no server or database. The files are read and processed in the browser.'
       }
     ],
     modules: [
-      'Normalization Engine: Heuristic schema mapping for university data',
+      'Data Extraction: Reads the different column layouts used in university result files',
       'Subject History Tracker: Chronological view of every exam attempt',
       'Provisional Marksheets: Automated, A4-ready HTML marksheet generation'
     ],
     category: 'frontend',
-    tech: ['React 18', 'Tailwind CSS', 'SheetJS (xlsx)', 'Recharts', 'Vite'],
+    tech: ['React 18', 'Tailwind CSS', 'SheetJS (xlsx)', 'ExcelJS', 'Recharts', 'Vite'],
     image: 'DATA',
-    github: 'https://github.com/Aayush14Shah/BackLogTrackingSystem',
+    github: null,
+    codeNote: 'Code not shared, because this project handles student personal data',
     live: null
   }
 ];

@@ -236,6 +236,7 @@
 }
 
 .code-block {
+  text-align: left;
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);

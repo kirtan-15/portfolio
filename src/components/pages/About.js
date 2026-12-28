@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { profile } from '../../Data/profile';
 import { initializeAnimations } from '../../utils/animations';
 import './About.css';
 
@@ -25,29 +26,34 @@ const About = () => {
     {
       year: '2025 - 2027',
       degree: 'MSc IT, LJ University',
-      description: 'Advanced academic track focused on modern software, systems, and applied technology.'
+      description: 'Currently studying. Expected to finish in 2027.'
     },
     {
       year: '2022 - 2025',
       degree: 'BSc IT, LJ University',
-      description: 'Graduated with a strong base in software development fundamentals and applied projects.'
+      description: 'Graduated in 2025.'
     }
   ];
 
   const achievements = [
     {
-      title: 'Research Publication',
-      description: 'The paper explores how virtual environments and humanoids interaction, along with future opportunities, challenges, and real-world impact. Published in Journal of Statistics and Management Systems (JSMS) in 2025.',
-      link: '#'
+      title: 'The Security Landscape of Cloud 3.0: From Intelligent Automation to Expanding Attack Surfaces',
+      description: 'Research paper, 2026. Compares the security challenges of Cloud 2.0 and Cloud 3.0, including the new risks that AI-driven automation and edge computing bring. Written with Kashyap Chauhan, Deep Solanki and Jigar Gajjar.',
+      link: profile.paperLink,
+      linkText: 'Read paper'
     },
-    
+    {
+      title: 'Letter of Appreciation, LJ University',
+      description: 'For helping the department prepare, verify and manage examination data in June 2026, including cross-checking academic records and identifying students eligible for the remedial exam.',
+      link: profile.letterLink,
+      linkText: 'View letter'
+    }
   ];
 
-
-
   const skills = {
-    frontend: ['React', 'Angular', 'JavaScript', 'HTML5', 'CSS3', 'Responsive design', 'Design systems'],
-    backend: ['Node.js', 'FastAPI', 'Django', 'REST API', 'Authentication systems', 'API Integration'],
+    ai: ['Gemini API', 'Prompt design', 'Structured output parsing'],
+    frontend: ['React', 'Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Responsive design'],
+    backend: ['Node.js', 'Express', 'REST API', 'Authentication systems', 'API Integration'],
     mobile: ['Android Development', 'Kotlin', 'Android Studio', 'Mobile UI/UX', 'Firebase Integration'],
     database: ['MongoDB', 'Firebase', 'Cloud Firestore', 'Real-time Database', 'Database Design']
   };
@@ -58,23 +64,21 @@ const About = () => {
         {/* About Me Introduction */}
         <section className="about-intro-section scroll-fade-in">
           <div className="section-label animate-fade-in-up">ABOUT ME</div>
-          <h2 className="section-title text-gradient-hover scroll-slide-left">Developer, learner, and builder of digital experiences</h2>
+          <h2 className="section-title text-gradient-hover scroll-slide-left">Software developer, most interested in AI engineering</h2>
           
           <div className="intro-content-centered stagger-container">
             <p className="intro-paragraph-centered stagger-item">
-              Hello! I'm <strong>Kirtan Soni</strong>, a passionate Software Engineer specializing in building robust, 
-              scalable applications. With expertise across the full stack, from intuitive frontend interfaces to secure 
-              backend architectures and mobile solutions, I create end-to-end development experiences that make a difference.
+              I'm <strong>Kirtan Soni</strong>, an MSc IT student at LJ University. I build Android and web apps,
+              and I'm looking for software roles, with a preference for AI engineering.
             </p>
             <p className="intro-paragraph-centered stagger-item">
-              My approach focuses on writing clean, maintainable code while prioritizing user experience and security. 
-              I believe in continuous learning and staying updated with emerging technologies to deliver modern, 
-              efficient solutions.
+              The project I've spent the most time on is Schedulix, an Android app that builds college timetables.
+              I wrote its scheduling engine from scratch. Gemini only ranks changes the engine has already checked,
+              so the AI never decides whether a change is valid.
             </p>
             <p className="intro-paragraph-centered stagger-item">
-              Whether it's building a dynamic web application, developing RESTful APIs, or creating mobile applications, 
-              I bring technical excellence and problem-solving skills to every project. I'm currently seeking 
-              opportunities to collaborate on innovative projects and contribute to meaningful digital transformations.
+              I've also built an offline-first health records app, and worked in teams of three on a company
+              management system and a music streaming app.
             </p>
           </div>
         </section>
@@ -82,10 +86,19 @@ const About = () => {
         {/* Skills Section */}
         <section className="about-section skills-section scroll-fade-in">
           <div className="section-label animate-fade-in-up">SKILLS & EXPERTISE</div>
-          <h2 className="section-title text-gradient-hover scroll-slide-left">Full-stack development expertise</h2>
-          <p className="section-subtitle scroll-slide-right">Expertise in frontend, backend, mobile development, API integration, and cloud-based database solutions</p>
+          <h2 className="section-title text-gradient-hover scroll-slide-left">What I work with</h2>
+          <p className="section-subtitle scroll-slide-right">Languages, frameworks and tools I've used in my projects</p>
           
           <div className="skills-categories stagger-container">
+            <div className="skill-category stagger-item card-hover-effect">
+              <h3 className="skill-category-title">AI</h3>
+              <div className="skill-tags">
+                {skills.ai.map((skill, index) => (
+                  <span key={index} className="skill-tag hover-scale">{skill}</span>
+                ))}
+              </div>
+            </div>
+
             <div className="skill-category stagger-item card-hover-effect">
               <h3 className="skill-category-title">Frontend and Product UI</h3>
               <div className="skill-tags">
@@ -128,7 +141,6 @@ const About = () => {
         <section className="about-section education-section">
           <div className="section-label">EDUCATION</div>
           <h2 className="section-title">Academic foundation</h2>
-          <p className="section-subtitle">Continuous learning and professional development</p>
           
           <div className="education-grid">
             {education.map((edu, index) => (
@@ -145,7 +157,6 @@ const About = () => {
         <section className="about-section recognition-section">
           <div className="section-label">RECOGNITION</div>
           <h2 className="section-title">Achievements and contributions</h2>
-          <p className="section-subtitle">Milestones that reflect growth and impact</p>
           
           <div className="achievements-grid">
             {achievements.map((achievement, index) => (
@@ -153,8 +164,8 @@ const About = () => {
                 <h3 className="achievement-title">{achievement.title}</h3>
                 <p className="achievement-description">{achievement.description}</p>
                 {achievement.link && (
-                  <a href={achievement.link} className="achievement-link">
-                    Read paper ->
+                  <a href={achievement.link} target="_blank" rel="noopener noreferrer" className="achievement-link">
+                    {achievement.linkText} →
                   </a>
                 )}
               </div>
@@ -165,10 +176,10 @@ const About = () => {
         {/* CTA Section */}
         <section className="about-cta scroll-scale-in">
           <div className="cta-content">
-            <h2 className="cta-title text-shadow-glow">Let's build something amazing together</h2>
-            <p className="cta-subtitle">Ready to discuss your next project or how I can help with your goals?</p>
+            <h2 className="cta-title">Want to talk about a role or a project?</h2>
+            <p className="cta-subtitle">Send me a message, or find me on GitHub and LinkedIn below.</p>
             <Link to="/contact" className="btn btn-primary btn-lg hover-lift btn-animated">
-              Start a conversation ->
+              Contact Me →
             </Link>
           </div>
         </section>
